@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e9b,#7b2ff7,#00c6ff);
+    font-family:'Poppins',sans-serif;
+    position:relative;
+}
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+.container{
+    position:relative;
+    text-align:center;
+    z-index:10;
+}
+
+.title{
+    color:white;
+    font-size:2rem;
+    margin-bottom:30px;
+    text-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+.gift-box{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin:auto;
+    cursor:pointer;
+    transition:0.5s;
+    animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+}
+
+.box{
+    width:220px;
+    height:180px;
+    background:#ff0055;
+    border-radius:15px;
+    position:absolute;
+    bottom:0;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.lid{
+    width:240px;
+    height:50px;
+    background:#ff2d75;
+    position:absolute;
+    top:10px;
+    left:-10px;
+    border-radius:15px;
+    transform-origin:left center;
+    transition:1s;
+    z-index:5;
+}
+
+.ribbon-vertical{
+    position:absolute;
+    width:40px;
+    height:220px;
+    background:#ffd700;
+    left:90px;
+    z-index:2;
+}
+
+.ribbon-horizontal{
+    position:absolute;
+    width:220px;
+    height:40px;
+    background:#ffd700;
+    top:70px;
+    z-index:2;
+}
+
+.bow{
+    position:absolute;
+    top:-15px;
+    left:75px;
+    width:70px;
+    height:70px;
+    z-index:6;
+}
+
+.bow:before,
+.bow:after{
+    content:'';
+    position:absolute;
+    width:35px;
+    height:55px;
+    border:10px solid #ffd700;
+    border-radius:50% 50% 0 50%;
+}
+
+.bow:before{
+    transform:rotate(-45deg);
+    left:0;
+}
+
+.bow:after{
+    transform:rotate(45deg);
+    right:0;
+}
+
+.message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    color:white;
+    font-size:4rem;
+    font-weight:700;
+    text-shadow:0 0 25px white,
+                0 0 40px #ff00ff,
+                0 0 60px #00ffff;
+    opacity:0;
+    transition:1s;
+    width:100%;
+    pointer-events:none;
+}
+
+.sub{
+    font-size:1.4rem;
+    margin-top:20px;
+}
+
+.open .lid{
+    transform:rotate(-120deg) translateX(-20px);
+}
+
+.open .gift-box{
+    transform:scale(0.9);
+}
+
+.show-message{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 20px white;
+    }
+    to{
+        text-shadow:0 0 40px #ff00ff,
+                    0 0 60px #00ffff,
+                    0 0 80px white;
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:12px;
+    height:12px;
+    opacity:0.9;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100vh) rotate(0deg);
+    }
+    100%{
+        transform:translateY(100vh) rotate(720deg);
+    }
+}
+
+.click-text{
+    margin-top:30px;
+    color:white;
+    font-size:1.2rem;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0.3;}
+}
+
+@media(max-width:768px){
+    .message{
+        font-size:2.5rem;
+        padding:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container" id="container">
+    <div class="title">🎁 Special Birthday Surprise 🎁</div>
+
+    <div class="gift-box" id="giftBox">
+        <div class="lid"></div>
+        <div class="box"></div>
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
+        <div class="bow"></div>
+    </div>
+
+    <div class="click-text">Click The Gift Box ✨</div>
+</div>
+
+<div class="message" id="message">
+    HAPPY BIRTHDAY<br>
+    JANINDU 🎉
+    <div class="sub">Wish You Endless Happiness ❤️</div>
+</div>
+
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8baf3d8c8.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const giftBox=document.getElementById('giftBox');
+const container=document.getElementById('container');
+const message=document.getElementById('message');
+
+let opened=false;
+
+giftBox.addEventListener('click',()=>{
+
+    if(opened) return;
+
+    opened=true;
+
+    container.classList.add('open');
+
+    setTimeout(()=>{
+        message.classList.add('show-message');
+        createConfetti();
+    },900);
+
+});
+
+function createConfetti(){
+
+    const colors=['#ff0','#0ff','#f0f','#0f0','#fff','#ff5733'];
+
+    for(let i=0;i<250;i++){
+
+        const confetti=document.createElement('div');
+        confetti.classList.add('confetti');
+
+        confetti.style.left=Math.random()*100+'vw';
+        confetti.style.background=colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.animationDuration=(Math.random()*3+2)+'s';
+        confetti.style.width=(Math.random()*10+5)+'px';
+        confetti.style.height=confetti.style.width;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+
+function createStars(){
+    const stars=document.getElementById('stars');
+
+    for(let i=0;i<150;i++){
+        const star=document.createElement('div');
+        star.classList.add('star');
+
+        star.style.left=Math.random()*100+'vw';
+        star.style.top=Math.random()*100+'vh';
+        star.style.animationDuration=(Math.random()*3+1)+'s';
+
+        stars.appendChild(star);
+    }
+}
+
+createStars();
+</script>
+
+</body>
+</html>
